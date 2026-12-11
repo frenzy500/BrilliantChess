@@ -60,6 +60,23 @@ public class MainActivity extends AppCompatActivity {
         Button btnAddGame = findViewById(R.id.btnAddGame);
         btnAddGame.setOnClickListener(v -> startActivity(new Intent(this, GameDetailsActivity.class)));
 
+        lvGames.setOnItemClickListener((parent, view, position, id) -> {
+            ChessGame game = games.get(position);
+            Intent intent = new Intent(this, GameDetailsActivity.class);
+            intent.putExtra("id", game.getId());
+            intent.putExtra("opponentName", game.getOpponentName());
+            intent.putExtra("myColor", game.getMyColor());
+            intent.putExtra("result", game.getResult());
+            intent.putExtra("timeControl", game.getTimeControl());
+            intent.putExtra("myRating", game.getMyRating());
+            intent.putExtra("opponentRating", game.getOpponentRating());
+            intent.putExtra("myRatingChange", game.getMyRatingChange());
+            intent.putExtra("opponentRatingChange", game.getOpponentRatingChange());
+            intent.putExtra("myTitle", game.getMyTitle());
+            intent.putExtra("opponentTitle", game.getOpponentTitle());
+            startActivity(intent);
+        });
+
         lvGames.setOnItemLongClickListener((parent, view, position, id) -> {
             ChessGame game = games.get(position);
             new AlertDialog.Builder(this)

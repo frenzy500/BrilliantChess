@@ -24,6 +24,7 @@ public class GameDetailsActivity extends AppCompatActivity {
 
     private FirebaseFirestore db;
     private String uid;
+    private String gameId;
 
     private TextView tvFormStatus;
     private EditText etOpponentName;
@@ -67,8 +68,30 @@ public class GameDetailsActivity extends AppCompatActivity {
         Button btnSave = findViewById(R.id.btnSave);
         Button btnBack = findViewById(R.id.btnBack);
 
+        gameId = getIntent().getStringExtra("id");
+        if (gameId != null) {
+            TextView tvFormTitle = findViewById(R.id.tvFormTitle);
+            tvFormTitle.setText("Game Details");
+            btnSave.setText("Save Changes");
+            loadFromIntent();
+        }
+
         btnSave.setOnClickListener(v -> saveGame());
         btnBack.setOnClickListener(v -> finish());
+    }
+
+    private void loadFromIntent() {
+        etOpponentName.setText(getIntent().getStringExtra("opponentName"));
+        etTimeControl.setText(getIntent().getStringExtra("timeControl"));
+        etMyRating.setText(String.valueOf(getIntent().getIntExtra("myRating", 0)));
+        etOpponentRating.setText(String.valueOf(getIntent().getIntExtra("opponentRating", 0)));
+        etMyRatingChange.setText(String.valueOf(getIntent().getIntExtra("myRatingChange", 0)));
+        etOpponentRatingChange.setText(String.valueOf(getIntent().getIntExtra("opponentRatingChange", 0)));
+
+        selectRadio(rgColor, getIntent().getStringExtra("myColor"));
+        selectRadio(rgResult, getIntent().getStringExtra("result"));
+        selectRadio(rgMyTitle, getIntent().getStringExtra("myTitle"));
+        selectRadio(rgOpponentTitle, getIntent().getStringExtra("opponentTitle"));
     }
 
     private void saveGame() {
@@ -108,13 +131,23 @@ public class GameDetailsActivity extends AppCompatActivity {
         data.put("myTitle", getCheckedText(rgMyTitle));
         data.put("opponentTitle", getCheckedText(rgOpponentTitle));
 
-        tvFormStatus.setText("Adding...");
-        db.collection("users").document(uid).collection("games").add(data)
-                .addOnSuccessListener(ref -> {
-                    Toast.makeText(this, "Game added", Toast.LENGTH_SHORT).show();
-                    finish();
-                })
-                .addOnFailureListener(e -> tvFormStatus.setText("Add failed: " + e.getMessage()));
+        if (gameId == null) {
+            tvFormStatus.setText("Adding...");
+            db.collection("users").document(uid).collection("games").add(data)
+                    .addOnSuccessListener(ref -> {
+                        Toast.makeText(this, "Game added", Toast.LENGTH_SHORT).show();
+                        finish();
+                    })
+                    .addOnFailureListener(e -> tvFormStatus.setText("Add failed: " + e.getMessage()));
+        } else {
+            tvFormStatus.setText("Updating...");
+            db.collection("users").document(uid).collection("games").document(gameId).update(data)
+                    .addOnSuccessListener(unused -> {
+                        Toast.makeText(this, "Game updated", Toast.LENGTH_SHORT).show();
+                        finish();
+                    })
+                    .addOnFailureListener(e -> tvFormStatus.setText("Update failed: " + e.getMessage()));
+        }
     }
 
     private Integer parseIntInRange(EditText et, int min, int max) {
@@ -140,5 +173,16 @@ public class GameDetailsActivity extends AppCompatActivity {
     private String getCheckedText(RadioGroup group) {
         RadioButton rb = findViewById(group.getCheckedRadioButtonId());
         return rb.getText().toString();
+    }
+
+    private void selectRadio(RadioGroup group, String value) {
+        if (value == null) return;
+        for (int i = 0; i < group.getChildCount(); i++) {
+            RadioButton rb = (RadioButton) group.getChildAt(i);
+            if (rb.getText().toString().equals(value)) {
+                rb.setChecked(true);
+                return;
+            }
+        }
     }
 }
