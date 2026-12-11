@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "90382533071",
+    "project_id": "brilliantchess-7bec3",
+    "storage_bucket": "brilliantchess-7bec3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:90382533071:android:dcc7e87d396f443e1d92ba",
+        "android_client_info": {
+          "package_name": "com.example.brilliantchess"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAtXwYcbcTNUpx1YMJyGRsLjg_adZA3JaE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
