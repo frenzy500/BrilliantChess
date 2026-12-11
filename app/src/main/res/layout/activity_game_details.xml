@@ -155,31 +155,45 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checked="true"
-                    android:text="None" />
+                    android:minWidth="0dp"
+                    android:paddingEnd="8dp"
+                    android:text="None"
+                    android:textSize="13sp" />
 
                 <RadioButton
                     android:id="@+id/rbMyTitleCM"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="CM" />
+                    android:minWidth="0dp"
+                    android:paddingEnd="8dp"
+                    android:text="CM"
+                    android:textSize="13sp" />
 
                 <RadioButton
                     android:id="@+id/rbMyTitleFM"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="FM" />
+                    android:minWidth="0dp"
+                    android:paddingEnd="8dp"
+                    android:text="FM"
+                    android:textSize="13sp" />
 
                 <RadioButton
                     android:id="@+id/rbMyTitleIM"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="IM" />
+                    android:minWidth="0dp"
+                    android:paddingEnd="8dp"
+                    android:text="IM"
+                    android:textSize="13sp" />
 
                 <RadioButton
                     android:id="@+id/rbMyTitleGM"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="GM" />
+                    android:minWidth="0dp"
+                    android:text="GM"
+                    android:textSize="13sp" />
             </RadioGroup>
 
             <TextView
@@ -201,31 +215,45 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checked="true"
-                    android:text="None" />
+                    android:minWidth="0dp"
+                    android:paddingEnd="8dp"
+                    android:text="None"
+                    android:textSize="13sp" />
 
                 <RadioButton
                     android:id="@+id/rbOppTitleCM"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="CM" />
+                    android:minWidth="0dp"
+                    android:paddingEnd="8dp"
+                    android:text="CM"
+                    android:textSize="13sp" />
 
                 <RadioButton
                     android:id="@+id/rbOppTitleFM"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="FM" />
+                    android:minWidth="0dp"
+                    android:paddingEnd="8dp"
+                    android:text="FM"
+                    android:textSize="13sp" />
 
                 <RadioButton
                     android:id="@+id/rbOppTitleIM"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="IM" />
+                    android:minWidth="0dp"
+                    android:paddingEnd="8dp"
+                    android:text="IM"
+                    android:textSize="13sp" />
 
                 <RadioButton
                     android:id="@+id/rbOppTitleGM"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="GM" />
+                    android:minWidth="0dp"
+                    android:text="GM"
+                    android:textSize="13sp" />
             </RadioGroup>
 
             <TextView
