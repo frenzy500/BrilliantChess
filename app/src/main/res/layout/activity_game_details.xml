@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvFormTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:gravity="center"
+                android:text="Add Game"
+                android:textSize="28sp" />
+
+            <EditText
+                android:id="@+id/etOpponentName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Opponent name"
+                android:inputType="text" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="My Color"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <RadioGroup
+                android:id="@+id/rgColor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbWhite"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:paddingEnd="16dp"
+                    android:text="White" />
+
+                <RadioButton
+                    android:id="@+id/rbBlack"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Black" />
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Result"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <RadioGroup
+                android:id="@+id/rgResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbWin"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:paddingEnd="16dp"
+                    android:text="Win" />
+
+                <RadioButton
+                    android:id="@+id/rbDraw"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingEnd="16dp"
+                    android:text="Draw" />
+
+                <RadioButton
+                    android:id="@+id/rbLoss"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Loss" />
+            </RadioGroup>
+
+            <EditText
+                android:id="@+id/etTimeControl"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:hint="Time control (e.g. 3+2)"
+                android:inputType="text" />
+
+            <EditText
+                android:id="@+id/etMyRating"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="My rating (100-4000)"
+                android:inputType="number"
+                android:maxLength="4" />
+
+            <EditText
+                android:id="@+id/etOpponentRating"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Opponent rating (100-4000)"
+                android:inputType="number"
+                android:maxLength="4" />
+
+            <EditText
+                android:id="@+id/etMyRatingChange"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="My rating change (-200 to 200)"
+                android:inputType="numberSigned"
+                android:maxLength="4" />
+
+            <EditText
+                android:id="@+id/etOpponentRatingChange"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Opponent rating change (-200 to 200)"
+                android:inputType="numberSigned"
+                android:maxLength="4" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="My Title"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <RadioGroup
+                android:id="@+id/rgMyTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbMyTitleNone"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="None" />
+
+                <RadioButton
+                    android:id="@+id/rbMyTitleCM"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="CM" />
+
+                <RadioButton
+                    android:id="@+id/rbMyTitleFM"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="FM" />
+
+                <RadioButton
+                    android:id="@+id/rbMyTitleIM"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="IM" />
+
+                <RadioButton
+                    android:id="@+id/rbMyTitleGM"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="GM" />
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Opponent Title"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <RadioGroup
+                android:id="@+id/rgOpponentTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/rbOppTitleNone"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="None" />
+
+                <RadioButton
+                    android:id="@+id/rbOppTitleCM"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="CM" />
+
+                <RadioButton
+                    android:id="@+id/rbOppTitleFM"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="FM" />
+
+                <RadioButton
+                    android:id="@+id/rbOppTitleIM"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="IM" />
+
+                <RadioButton
+                    android:id="@+id/rbOppTitleGM"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="GM" />
+            </RadioGroup>
+
+            <TextView
+                android:id="@+id/tvFormStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center" />
+
+            <Button
+                android:id="@+id/btnSave"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Add Game" />
+
+            <Button
+                android:id="@+id/btnBack"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Back to List" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

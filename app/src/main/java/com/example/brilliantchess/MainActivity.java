@@ -57,6 +57,9 @@ public class MainActivity extends AppCompatActivity {
         adapter = new ChessGameAdapter(this, games);
         lvGames.setAdapter(adapter);
 
+        Button btnAddGame = findViewById(R.id.btnAddGame);
+        btnAddGame.setOnClickListener(v -> startActivity(new Intent(this, GameDetailsActivity.class)));
+
         lvGames.setOnItemLongClickListener((parent, view, position, id) -> {
             ChessGame game = games.get(position);
             new AlertDialog.Builder(this)
@@ -74,7 +77,11 @@ public class MainActivity extends AppCompatActivity {
             startActivity(new Intent(this, LoginActivity.class));
             finish();
         });
+    }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
         loadGames();
     }
 

@@ -14,6 +14,13 @@
         android:text="My Chess Games"
         android:textSize="28sp" />
 
+    <Button
+        android:id="@+id/btnAddGame"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Add Game" />
+
     <TextView
         android:id="@+id/tvStatus"
         android:layout_width="match_parent"
