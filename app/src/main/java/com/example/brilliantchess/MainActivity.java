@@ -28,6 +28,7 @@ public class MainActivity extends AppCompatActivity {
     private final ArrayList<ChessGame> games = new ArrayList<>();
     private ChessGameAdapter adapter;
     private TextView tvStatus;
+    private TextView tvSummary;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,6 +53,7 @@ public class MainActivity extends AppCompatActivity {
         uid = currentUser.getUid();
 
         tvStatus = findViewById(R.id.tvStatus);
+        tvSummary = findViewById(R.id.tvSummary);
         ListView lvGames = findViewById(R.id.lvGames);
 
         adapter = new ChessGameAdapter(this, games);
@@ -132,6 +134,7 @@ public class MainActivity extends AppCompatActivity {
                     }
                     adapter.notifyDataSetChanged();
                     tvStatus.setText("Games: " + games.size());
+                    updateSummary();
                 })
                 .addOnFailureListener(e -> tvStatus.setText("Load failed: " + e.getMessage()));
     }
@@ -148,5 +151,21 @@ public class MainActivity extends AppCompatActivity {
     private int getInt(DocumentSnapshot doc, String field) {
         Long value = doc.getLong(field);
         return value != null ? value.intValue() : 0;
+    }
+
+    private void updateSummary() {
+        if (games.isEmpty()) {
+            tvSummary.setText("No games yet");
+            return;
+        }
+        int totalOppRating = 0;
+        int totalChange = 0;
+        for (ChessGame g : games) {
+            totalOppRating += g.getOpponentRating();
+            totalChange += g.getMyRatingChange();
+        }
+        int avgOpp = totalOppRating / games.size();
+        String changeText = totalChange > 0 ? "+" + totalChange : String.valueOf(totalChange);
+        tvSummary.setText("Avg Opp: " + avgOpp + " | Total Change: " + changeText);
     }
 }
