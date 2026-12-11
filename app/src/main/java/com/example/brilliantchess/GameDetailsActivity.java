@@ -37,6 +37,7 @@ public class GameDetailsActivity extends AppCompatActivity {
     private RadioGroup rgResult;
     private RadioGroup rgMyTitle;
     private RadioGroup rgOpponentTitle;
+    private Button btnSave;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -64,8 +65,7 @@ public class GameDetailsActivity extends AppCompatActivity {
         rgResult = findViewById(R.id.rgResult);
         rgMyTitle = findViewById(R.id.rgMyTitle);
         rgOpponentTitle = findViewById(R.id.rgOpponentTitle);
-
-        Button btnSave = findViewById(R.id.btnSave);
+        btnSave = findViewById(R.id.btnSave);
         Button btnBack = findViewById(R.id.btnBack);
 
         gameId = getIntent().getStringExtra("id");
@@ -131,6 +131,8 @@ public class GameDetailsActivity extends AppCompatActivity {
         data.put("myTitle", getCheckedText(rgMyTitle));
         data.put("opponentTitle", getCheckedText(rgOpponentTitle));
 
+        btnSave.setEnabled(false);
+
         if (gameId == null) {
             tvFormStatus.setText("Adding...");
             db.collection("users").document(uid).collection("games").add(data)
@@ -138,7 +140,10 @@ public class GameDetailsActivity extends AppCompatActivity {
                         Toast.makeText(this, "Game added", Toast.LENGTH_SHORT).show();
                         finish();
                     })
-                    .addOnFailureListener(e -> tvFormStatus.setText("Add failed: " + e.getMessage()));
+                    .addOnFailureListener(e -> {
+                        btnSave.setEnabled(true);
+                        tvFormStatus.setText("Add failed: " + e.getMessage());
+                    });
         } else {
             tvFormStatus.setText("Updating...");
             db.collection("users").document(uid).collection("games").document(gameId).update(data)
@@ -146,7 +151,10 @@ public class GameDetailsActivity extends AppCompatActivity {
                         Toast.makeText(this, "Game updated", Toast.LENGTH_SHORT).show();
                         finish();
                     })
-                    .addOnFailureListener(e -> tvFormStatus.setText("Update failed: " + e.getMessage()));
+                    .addOnFailureListener(e -> {
+                        btnSave.setEnabled(true);
+                        tvFormStatus.setText("Update failed: " + e.getMessage());
+                    });
         }
     }
 
